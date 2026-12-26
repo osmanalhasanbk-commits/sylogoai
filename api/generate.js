@@ -1,17 +1,22 @@
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const { brand, style } = req.body;
-  if (!process.env.GEMINI_API_KEY) return res.status(500).json({ error: 'NO_KEY - المفتاح مش موجود في Vercel' });
-  const prompt = `Create a professional logo for a company named "${brand}". Style: ${style}. The logo must show the text "${brand}" clearly, centered, on a clean white background, vector logo, no photo, no watermark.`;
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(200).end();
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+    const { prompt } = req.body || {};
+    const apiKey = process.env.GEMINI_API_KEY;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+    const r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["TEXT", "IMAGE"] } })
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
     });
     const data = await r.json();
-    const img = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-    if (!img) return res.status(500).json({ error: 'GEMINI_ERROR', details: data });
-    res.status(200).json({ image: 'data:image/png;base64,' + img });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!text) return res.status(500).json({ error: 'no text', details: data });
+    return res.status(200).json({ text });
+  } catch (e) {
+    return res.status(500).json({ error: String(e) });
+  }
 }
