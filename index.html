@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYLOGO-AI | صانع الشعارات بالذكاء الاصطناعي</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#050816;color:#fff}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#050816;z-index:10}
+.logo-img{height:80px;background:transparent;padding:0;border-radius:0;filter:drop-shadow(0 0 8px rgba(255,255,255,0.15))}
+nav{display:flex;gap:22px;color:#cbd5e1;font-size:14px}
+.btn-red{background:#ef4444;padding:10px 18px;border-radius:10px;font-weight:700;border:0;color:#fff;cursor:pointer}
+.btn-outline{border:1px solid #334155;padding:10px 16px;border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+.hero{text-align:center;padding:70px 5% 30px;max-width:900px;margin:auto}
+.badge{border:1px solid #2563eb;color:#93c5fd;padding:6px 14px;border-radius:20px;font-size:13px;display:inline-block}
+.hero h1{font-size:52px;line-height:1.2;margin:20px 0}
+.hero h1 .blue{color:#2563eb}.hero h1 .red{color:#ef4444}
+.hero p{color:#94a3b8;line-height:1.8}
+.search{display:flex;gap:10px;margin:28px auto;max-width:650px;background:#0f172a;padding:8px;border-radius:14px;border:1px solid #1e293b}
+.search input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:12px;font-size:16px}
+.free{color:#f87171;font-weight:700;margin-top:12px}
+.section{padding:50px 5%;max-width:1200px;margin:auto}
+.section h2{text-align:center;font-size:36px;margin-bottom:10px}
+.section p.sub{text-align:center;color:#94a3b8;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#0b1226;border:1px solid #1e293b;border-radius:18px;padding:24px;position:relative}
+.card.pop{border:2px solid #ef4444;transform:scale(1.02)}
+.card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#ef4444;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:800}
+.price{font-size:42px;font-weight:900;margin:10px 0}
+.price small{font-size:16px;color:#94a3b8}
+.card ul{list-style:none;margin:18px 0;line-height:2;color:#cbd5e1;font-size:14px}
+.card li:before{content:"✓ ";color:#22c55e;font-weight:800}
+.pay{background:#0b1226;border:1px solid #1e293b;border-radius:18px;padding:24px;margin-top:20px}
+.warning{color:#ef4444;font-weight:800;background:#450a0a;padding:14px;border-radius:12px;text-align:center;line-height:1.7;margin-bottom:18px}
+.wallet{background:#050816;border:1px solid #334155;border-radius:14px;padding:16px;margin:12px 0;word-break:break-all}
+.wallet b{color:#60a5fa}.wallet .warn{color:#ef4444;font-weight:700;display:block;margin-top:8px}
+footer{text-align:center;padding:24px;color:#64748b;border-top:1px solid #1e293b;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.hero h1{font-size:34px}nav{display:none}.logo-img{height:60px}}
+</style>
+</head>
+<body>
+<header>
+<img src="logo-transparent.png" alt="SYLOGO-AI" class="logo-img">
+<nav><a href="#">الرئيسية</a><a href="#packages">الأسعار</a><a href="#pay">الدفع</a></nav>
+<div><button class="btn-outline" onclick="toggleLang()">AR / EN</button> <button class="btn-red">ابدأ مجاناً</button></div>
+</header>
+
+<div class="hero">
+<span class="badge">✦ مدعوم بالذكاء الاصطناعي • إنشاء فوري</span>
+<h1>اصنع شعار شركتك<br><span class="blue">بالذكاء</span> <span class="red">الاصطناعي</span><br>في ثوانٍ</h1>
+<p>اكتب اسم شركتك ودع الذكاء الاصطناعي يصمم لك شعارات احترافية ومميزة تناسب هويتك، بدون خبرة تصميم وبدون انتظار.</p>
+<div class="search"><input id="brand" placeholder="أدخل اسم شركتك... مثال: شركة الأفق"><button class="btn-red" onclick="alert('هنربط التوليد هنا في الخطوة الجاية')">توليد الشعار →</button></div>
+<p class="free">🎁 احصل على 3 صور مجاناً • موثوق من أكثر من 12,000 مستخدم</p>
+</div>
+
+<div class="section" id="packages">
+<h2>اختر الباقة <span style="color:#2563eb">المناسبة</span> <span style="color:#ef4444">لك</span></h2>
+<p class="sub">ابدأ مجاناً ثم ارتقِ عندما تحتاج إلى المزيد من الإمكانيات والملفات الاحترافية.</p>
+<div class="grid">
+<div class="card"><h3>المجانية</h3><div class="price">0$ <small>/ للباقة</small></div><ul><li>3 صور مجاناً</li><li>جودة متوسطة</li><li>تحميل PNG</li><li>علامة مائية</li></ul><button class="btn-outline" style="width:100%">ابدأ مجاناً</button></div>
+<div class="card"><h3>أساسية</h3><div class="price">5$ <small>/ 10 صور</small></div><ul><li>10 صور</li><li>جودة عالية</li><li>تحميل PNG + SVG</li><li>بدون علامة مائية</li></ul><button class="btn-red" style="width:100%">اشتراك الآن</button></div>
+<div class="card"><h3>الأكثر مبيعاً</h3><div class="price">9$ <small>/ 25 صورة</small></div><ul><li>25 صورة</li><li>جودة عالية</li><li>تحميل PNG + SVG</li><li>تعديل الألوان والخطوط</li></ul><button class="btn-red" style="width:100%">اشتراك الآن</button></div>
+<div class="card pop"><span class="tag">الأكثر شعبية</span><h3>احترافية</h3><div class="price">15$ <small>/ 50 صورة</small></div><ul><li>50 صورة</li><li>جودة عالية</li><li>ملفات هوية كاملة</li><li>أولوية في التوليد</li></ul><button class="btn-red" style="width:100%">اشتراك الآن</button></div>
+<div class="card"><h3>أعمال</h3><div class="price">25$ <small>/ 100 صورة</small></div><ul><li>100 صورة</li><li>جودة عالية</li><li>ملفات هوية كاملة</li><li>دعم فني مخصص</li></ul><button class="btn-red" style="width:100%">اشتراك الآن</button></div>
+<div class="card"><h3>VIP</h3><div class="price">49$ <small>/ 200 صورة</small></div><ul><li>200 صورة</li><li>كل المميزات</li><li>ترخيص تجاري كامل</li><li>دعم VIP</li></ul><button class="btn-red" style="width:100%">اشتراك الآن</button></div>
+</div>
+<div style="text-align:center;margin-top:18px;color:#94a3b8">باقة 99$ / 500 صورة متوفرة عند الطلب - تواصل معنا</div>
+</div>
+
+<div class="section" id="pay">
+<h2>الدفع بـ USDT</h2>
+<p class="sub">اختر الشبكة الصحيحة، ثم ارفع سكرين شوت للتحويل.</p>
+<div class="pay">
+<div class="warning">⚠️ عند إرسال العملات الرقمية انتبه إلى أي محفظة ترسل لتجنب ضياع أموالك</div>
+<div class="wallet"><b>USDT - TRC20 (Tron) - عمولة رخيصة</b><br>TXZFJtzNDoe4ysM7d4hhzkZ8PvW2c7rCTP<span class="warn">⚠️ انتبه يجب ارسال الأموال من شبكة TRC20 لعدم ضياع أموالك</span></div>
+<div class="wallet"><b>USDT - ERC20 (Ethereum)</b><br>0xe6d16dd37a646dc97e60f80311c903ca1efbeb4b<span class="warn">⚠️ انتبه يجب ارسال الأموال من شبكة ايثيريوم لعدم ضياع أموالك</span></div>
+<p style="text-align:center;color:#94a3b8;margin-top:14px">بعد التحويل، ابعت سكرين شوت وهنفعل باقتك في أقل من ساعة.</p>
+</div>
+</div>
+<footer>© 2026 SYLOGO-AI - جميع الحقوق محفوظة | sylogoai.com</footer>
+<script>function toggleLang(){alert('الترجمة EN هتشتغل في النسخة الكاملة - دلوقتي الموقع عربي')}</script>
+</body>
+</html>
