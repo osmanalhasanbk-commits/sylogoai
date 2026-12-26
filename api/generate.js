@@ -3,7 +3,7 @@ export default async function handler(req, res) {
   const { brand, style } = req.body;
   const prompt = `Create a professional logo for a company named "${brand}". Style: ${style}. The logo must show the text "${brand}" clearly, centered, on a clean white background, vector logo, no photo, no watermark.`;
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${process.env.GEMINI_API_KEY}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["TEXT", "IMAGE"] } })
